@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Spring Boot  REST API</title>
+	</head>
+	<body>
+		<h2>Spring Boot REST API using HTML</h2>
+		
+		<button onclick="callApi">Call REST API</button>
+		
+		<p id="result"></p>
+		<script>
+			function callApi()
+			{
+				fetch("http://localhost:8040/api/hello")
+					.then(response => response.text())
+					.then(data => {
+						document.getElementById("result").innerHTML = data;
+					})
+					.catch(error => console.log(error));
+			}
+		</script>
+	</body>
+</html>
